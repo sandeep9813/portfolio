@@ -39,6 +39,17 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-[0.9375rem] leading-[1.7] text-mist/85">{site.footerTagline}</p>
             <p className="mt-3 font-mono text-[10px] tracking-[0.04em] text-ash">
               {site.location}
+              {site.phone ? (
+                <>
+                  {' · '}
+                  <a
+                    href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}
+                    className="transition-colors duration-300 hover:text-paper"
+                  >
+                    {site.phone}
+                  </a>
+                </>
+              ) : null}
             </p>
           </div>
 

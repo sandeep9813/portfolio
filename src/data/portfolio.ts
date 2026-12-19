@@ -60,6 +60,7 @@ export const site = {
   roleShort: 'Full-Stack Developer',
   availability: 'Open to new opportunities',
   location: 'Kathmandu, Nepal',
+  phone: '+977 9765424574',
   email: 'shresthashandip@gmail.com',
   url: 'https://yourdomain.com',
   /** Optional: drop a portrait in /public and set this to e.g. '/portrait.jpg' */

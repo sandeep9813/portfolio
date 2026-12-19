@@ -1,3 +1,4 @@
+import { Phone } from 'lucide-react'
 import { fadeUp } from '@/animations/scrollAnimations'
 import { ArrowSwap } from '@/components/ArrowSwap'
 import { SocialIcon } from '@/components/BrandIcons'
@@ -137,6 +138,16 @@ export function Contact() {
               >
                 {site.email}
               </a>
+              {site.phone ? (
+                <a
+                  href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}
+                  aria-label={`Call ${site.name} at ${site.phone}`}
+                  className="link-line mt-3 flex w-fit items-center gap-2 font-sans text-[0.95rem] font-medium text-mist transition-colors duration-300 hover:text-paper"
+                >
+                  <Phone aria-hidden="true" className="h-3.5 w-3.5 text-ember" strokeWidth={1.8} />
+                  {site.phone}
+                </a>
+              ) : null}
             </div>
 
             <ul data-contact-fade className="mt-9">
