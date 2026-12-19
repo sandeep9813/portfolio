@@ -175,14 +175,6 @@ export function Contact() {
                 </li>
               ))}
             </ul>
-
-            <p
-              data-contact-fade
-              className="mt-8 flex items-center gap-2.5 font-sans text-xs text-mist/80"
-            >
-              <span className="status-dot" aria-hidden="true" />
-              {site.availability}
-            </p>
           </div>
         </div>
       </div>

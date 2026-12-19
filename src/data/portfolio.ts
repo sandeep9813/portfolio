@@ -58,7 +58,6 @@ export const site = {
   initials: 'SS',
   role: 'Full-Stack Developer & Creative Engineer',
   roleShort: 'Full-Stack Developer',
-  availability: 'Open to new opportunities',
   location: 'Kathmandu, Nepal',
   phone: '+977 9765424574',
   email: 'shresthashandip@gmail.com',

@@ -246,10 +246,6 @@ export function Navbar({ ready, contentReady }: NavbarProps) {
           </nav>
 
           <div className="flex items-center gap-3 md:gap-5">
-            <div className="hidden items-center gap-2.5 xl:flex">
-              <span className="status-dot" aria-hidden="true" />
-              <span className="font-sans text-xs text-mist">{site.availability}</span>
-            </div>
             <MagneticButton
               href="#contact"
               variant="outline"
@@ -353,10 +349,6 @@ export function Navbar({ ready, contentReady }: NavbarProps) {
               </nav>
 
               <motion.div variants={menuItemVariants} className="mt-12 space-y-7">
-                <div className="flex items-center gap-3">
-                  <span className="status-dot" aria-hidden="true" />
-                  <span className="font-sans text-[0.8125rem] text-mist">{site.availability}</span>
-                </div>
                 <div className="space-y-2">
                   <p className="font-serif text-[1.1rem] italic text-ash">Say hello</p>
                   <a href={`mailto:${site.email}`} className="link-line break-all font-serif text-2xl italic text-paper sm:text-3xl">

@@ -6,7 +6,6 @@ import { SectionHeading } from '@/components/SectionHeading'
 import {
   certifications,
   experience,
-  site,
   type TimelineEntry,
   type TimelineType,
 } from '@/data/portfolio'
@@ -130,11 +129,7 @@ export function Experience() {
               data-exp-aside
               className="mt-10 hidden border-t border-paper/10 pt-5 lg:block"
             >
-              <p className="flex items-center gap-3 font-sans text-xs text-mist">
-                <span className="status-dot" aria-hidden="true" />
-                {site.availability}
-              </p>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-ash">
+              <p className="max-w-xs text-sm leading-relaxed text-ash">
                 Every role has been a lesson in shipping with intent — the next one is
                 waiting to be written.
               </p>

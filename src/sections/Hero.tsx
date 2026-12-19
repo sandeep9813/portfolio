@@ -275,10 +275,6 @@ export function Hero({ ready }: HeroProps) {
         <div className="mt-auto grid grid-cols-1 items-end gap-8 pt-9 sm:pt-11 md:grid-cols-12 md:gap-6 lg:gap-10 lg:pt-10">
           <div data-hero="intro" className="md:col-span-6 lg:col-span-5">
             <p className="max-w-md text-[1.02rem] leading-[1.65] text-mist sm:text-[1.125rem]">{site.heroIntro}</p>
-            <div className="mt-6 flex items-center gap-2.5">
-              <span className="status-dot" aria-hidden="true" />
-              <span className="font-sans text-[0.8125rem] text-paper/70">{site.availability}</span>
-            </div>
           </div>
           <div
             data-hero="cta"
