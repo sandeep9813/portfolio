@@ -180,7 +180,7 @@ export function ProjectCard({ project, position }: ProjectCardProps) {
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-[5] rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(237,233,225,0.07)]"
+              className="pointer-events-none absolute inset-0 z-[5] rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(232,241,255,0.07)]"
             />
           </a>
 

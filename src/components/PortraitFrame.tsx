@@ -30,7 +30,7 @@ export function PortraitFrame() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    'radial-gradient(120% 90% at 76% 12%, #3a2219 0%, #1b1310 38%, #0c0b0a 74%)',
+                    'radial-gradient(120% 90% at 76% 12%, #17335f 0%, #0d1d36 38%, #060d1a 74%)',
                 }}
               />
               <svg
@@ -40,24 +40,24 @@ export function PortraitFrame() {
               >
                 <defs>
                   <radialGradient id="pt-sun" cx="48%" cy="42%" r="58%">
-                    <stop offset="0%" stopColor="#fff2e8" />
-                    <stop offset="30%" stopColor="#ffc2a3" />
-                    <stop offset="62%" stopColor="#ff5a2f" />
-                    <stop offset="100%" stopColor="#5c1a0a" />
+                    <stop offset="0%" stopColor="#f2f8ff" />
+                    <stop offset="30%" stopColor="#b8d9ff" />
+                    <stop offset="62%" stopColor="#4d9bff" />
+                    <stop offset="100%" stopColor="#0c2b5c" />
                   </radialGradient>
                   <radialGradient id="pt-shade" cx="34%" cy="28%" r="82%">
                     <stop offset="32%" stopColor="#000" stopOpacity="0" />
                     <stop offset="100%" stopColor="#000" stopOpacity="0.72" />
                   </radialGradient>
                   <linearGradient id="pt-fade" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0.55" stopColor="#0a0908" stopOpacity="0" />
-                    <stop offset="1" stopColor="#070706" stopOpacity="0.94" />
+                    <stop offset="0.55" stopColor="#060d1a" stopOpacity="0" />
+                    <stop offset="1" stopColor="#050b16" stopOpacity="0.94" />
                   </linearGradient>
                 </defs>
 
                 <g
                   fill="none"
-                  stroke="rgba(237,233,225,0.14)"
+                  stroke="rgba(232,241,255,0.14)"
                   strokeWidth="1"
                   className="transition-transform duration-[1600ms] ease-expo group-hover:rotate-3"
                   style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
@@ -71,12 +71,12 @@ export function PortraitFrame() {
                 <g className="transition-transform duration-[1600ms] ease-expo group-hover:-translate-y-2">
                   <circle cx="420" cy="255" r="124" fill="url(#pt-sun)" />
                   <circle cx="420" cy="255" r="124" fill="url(#pt-shade)" />
-                  <circle cx="420" cy="255" r="192" fill="none" stroke="rgba(255,90,47,0.24)" />
+                  <circle cx="420" cy="255" r="192" fill="none" stroke="rgba(77,155,255,0.24)" />
                 </g>
 
-                <circle cx="290" cy="150" r="4" fill="#ede9e1" />
-                <circle cx="562" cy="332" r="3" fill="#ff5a2f" />
-                <circle cx="482" cy="84" r="2" fill="rgba(237,233,225,0.6)" />
+                <circle cx="290" cy="150" r="4" fill="#e8f1ff" />
+                <circle cx="562" cy="332" r="3" fill="#4d9bff" />
+                <circle cx="482" cy="84" r="2" fill="rgba(232,241,255,0.6)" />
 
                 <rect x="0" y="0" width="600" height="750" fill="url(#pt-fade)" />
               </svg>
@@ -102,7 +102,7 @@ export function PortraitFrame() {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[4] rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(237,233,225,0.07),inset_0_-90px_130px_-60px_rgba(0,0,0,0.85)]"
+          className="pointer-events-none absolute inset-0 z-[4] rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(232,241,255,0.07),inset_0_-90px_130px_-60px_rgba(0,0,0,0.85)]"
         />
       </div>
 
@@ -110,7 +110,6 @@ export function PortraitFrame() {
         data-portrait-caption
         className="mt-4 flex items-center justify-between gap-4 font-sans text-xs text-ash"
       >
-        <span>Fig. 01 — {site.portraitCaption}</span>
         <span className="hidden font-mono text-[10px] tracking-[0.03em] xl:inline">Based in {site.location}</span>
       </figcaption>
     </figure>

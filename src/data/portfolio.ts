@@ -68,7 +68,6 @@ export const site = {
     'I design and engineer digital experiences where sharp systems meet art direction — fast, accessible products with motion that means something.',
   footerTagline:
     'Full-stack developer & creative engineer shaping digital products with care, code and motion.',
-  portraitCaption: 'The person behind the pixels',
 }
 
 export const navItems: NavItem[] = [
