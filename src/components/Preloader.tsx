@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap } from '@/animations/gsapConfig'
 import { currentYear, site } from '@/data/portfolio'
 import { useReducedMotion } from '@/hooks/useMediaQuery'
-import { Mark } from './Mark'
 
 interface PreloaderProps {
   onReveal: () => void
@@ -57,12 +56,6 @@ export function Preloader({ onReveal }: PreloaderProps) {
       if (reduced) return
       const tl = gsap.timeline()
       tl.fromTo('[data-pre-meta]', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: 'power2.out' })
-        .fromTo(
-          '[data-pre-mark]',
-          { scale: 0.4, rotate: -110, opacity: 0 },
-          { scale: 1, rotate: 0, opacity: 1, duration: 1.1, ease: 'expo.out' },
-          0.08,
-        )
         .fromTo(
           '[data-pre-logo]',
           { yPercent: 45, opacity: 0 },
@@ -145,15 +138,10 @@ export function Preloader({ onReveal }: PreloaderProps) {
 
         <div className="flex flex-1 items-center justify-center">
           <div className="flex flex-col items-center">
-            <div className="flex items-center gap-4">
-              <span data-pre-mark className="inline-flex text-ember">
-                <Mark className="h-9 w-9 md:h-12 md:w-12" strokeWidth={1.4} />
-              </span>
-              <span data-pre-logo className="font-serif text-[clamp(5rem,12.5vw,9.75rem)] leading-none tracking-[-0.035em]">
-                {site.initials}
-                <span className="text-ember">.</span>
-              </span>
-            </div>
+            <span data-pre-logo className="font-serif text-[clamp(5rem,12.5vw,9.75rem)] leading-none tracking-[-0.035em]">
+              {site.initials}
+              <span className="text-ember">.</span>
+            </span>
             <p data-pre-tagline className="mt-5 font-serif text-lg italic leading-none text-mist sm:text-xl">
               Loading the experience
             </p>

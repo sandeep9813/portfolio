@@ -3,20 +3,32 @@ interface MarkProps {
   strokeWidth?: number
 }
 
-/** The eight-spoke ember mark used throughout the site. */
+const S_PATH =
+  'M173 -9Q145 -9 113.5 -3.0Q82 3 54.5 13.5Q27 24 11 38Q6 43 4.5 48.0Q3 53 5 63L33 220Q36 238 49 238Q61 238 61 218L62 179Q64 95 91.0 58.0Q118 21 179 21Q235 21 272.0 61.5Q309 102 309 170Q309 214 285.0 262.0Q261 310 218 358Q167 415 142.5 462.0Q118 509 118 561Q118 602 138.0 640.5Q158 679 198.5 704.5Q239 730 302 730Q389 730 435 691Q449 680 445 658L417 512Q414 497 403 497Q392 497 390 514L389 535Q385 616 366.5 658.5Q348 701 293 701Q253 701 229.0 683.0Q205 665 194.0 638.5Q183 612 183 586Q183 557 191.0 530.5Q199 504 218.5 474.5Q238 445 272 403Q320 346 347.0 294.0Q374 242 374 193Q374 134 347.5 88.5Q321 43 276.0 17.0Q231 -9 173 -9Z'
+
+/** The SS monogram mark used throughout the site. */
 export function Mark({ className, strokeWidth = 1.8 }: MarkProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
-      <g stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round">
-        <line x1="12" y1="2" x2="12" y2="8.2" />
-        <line x1="12" y1="15.8" x2="12" y2="22" />
-        <line x1="2" y1="12" x2="8.2" y2="12" />
-        <line x1="15.8" y1="12" x2="22" y2="12" />
-        <line x1="4.9" y1="4.9" x2="9.3" y2="9.3" />
-        <line x1="14.7" y1="14.7" x2="19.1" y2="19.1" />
-        <line x1="19.1" y1="4.9" x2="14.7" y2="9.3" />
-        <line x1="9.3" y1="14.7" x2="4.9" y2="19.1" />
-      </g>
+      <circle
+        cx="12"
+        cy="12"
+        r="10.6875"
+        stroke="currentColor"
+        strokeOpacity="0.4"
+        strokeWidth={strokeWidth * 0.25}
+      />
+      <path
+        d={S_PATH}
+        fill="currentColor"
+        transform="translate(5.8875 17.1) scale(0.0140625 -0.0140625)"
+      />
+      <path
+        d={S_PATH}
+        fill="currentColor"
+        transform="translate(11.5875 17.1) scale(0.0140625 -0.0140625)"
+      />
+      <circle cx="18" cy="15.9" r="0.75" fill="var(--color-ember)" />
     </svg>
   )
 }

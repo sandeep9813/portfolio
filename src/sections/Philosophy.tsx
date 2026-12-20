@@ -55,7 +55,10 @@ export function Philosophy() {
         aria-hidden="true"
         className="pointer-events-none absolute -right-[16vmin] top-1/2 -translate-y-1/2 text-paper/[0.035]"
       >
-        <Mark className="h-[72vmin] w-[72vmin] animate-spin-slower" strokeWidth={0.6} />
+        <Mark
+          className="h-[72vmin] w-[72vmin] animate-spin-slower [&>circle:last-child]:opacity-20"
+          strokeWidth={0.6}
+        />
       </div>
 
       <div ref={scope} className="shell relative">
