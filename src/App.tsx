@@ -12,7 +12,6 @@ import { About } from '@/sections/About'
 import { Contact } from '@/sections/Contact'
 import { Experience } from '@/sections/Experience'
 import { Hero } from '@/sections/Hero'
-import { Philosophy } from '@/sections/Philosophy'
 import { Projects } from '@/sections/Projects'
 import { Skills } from '@/sections/Skills'
 
@@ -98,7 +97,6 @@ function Portfolio() {
             <Skills />
             <Projects />
             <Experience />
-            <Philosophy />
             <Contact />
           </main>
           <Footer />

@@ -22,11 +22,11 @@ interface MagneticButtonProps {
 }
 
 const base =
-  'group relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans font-medium leading-none tracking-[-0.005em] transition-[background-color,border-color,color,box-shadow] duration-500 ease-expo will-change-transform'
+  'group relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans font-medium leading-none tracking-[-0.005em] transition-[background-color,border-color,color] duration-500 ease-expo will-change-transform'
 
 const variantClasses: Record<Variant, string> = {
-  solid: 'bg-paper text-ink hover:bg-ember hover:shadow-[0_0_46px_-10px_rgba(77,155,255,0.65)]',
-  ember: 'bg-ember text-ink hover:bg-paper hover:shadow-[0_0_46px_-10px_rgba(232,241,255,0.45)]',
+  solid: 'bg-paper text-ink hover:bg-ember',
+  ember: 'bg-ember text-ink hover:bg-paper',
   outline:
     'border border-paper/20 text-paper hover:border-paper/65 hover:bg-paper/[0.05]',
 }

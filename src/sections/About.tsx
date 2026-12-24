@@ -1,9 +1,9 @@
 import { gsap } from '@/animations/gsapConfig'
-import { countUp, fadeUp } from '@/animations/scrollAnimations'
+import { fadeUp } from '@/animations/scrollAnimations'
 import { createRevealSplit } from '@/animations/textAnimations'
 import { PortraitFrame } from '@/components/PortraitFrame'
 import { SectionHeading } from '@/components/SectionHeading'
-import { about, site, stats } from '@/data/portfolio'
+import { about, site } from '@/data/portfolio'
 import { useGSAPAnimation } from '@/hooks/useGSAPAnimation'
 
 export function About() {
@@ -40,9 +40,6 @@ export function About() {
       cleanups.push(() => reveal.kill())
     }
 
-    const caption = root.querySelector<HTMLElement>('[data-portrait-caption]')
-    if (caption) fadeUp(caption, caption, { y: 16, duration: 0.8, start: 'top 96%' })
-
     const fades = Array.from(root.querySelectorAll<HTMLElement>('[data-about-fade]'))
     if (fades.length) {
       fadeUp(fades, fades[0], { y: 22, stagger: 0.075, start: 'top 92%' })
@@ -53,32 +50,14 @@ export function About() {
       fadeUp(metaRows, metaRows[0], { y: 18, stagger: 0.07, duration: 0.85, start: 'top 92%' })
     }
 
-    root.querySelectorAll<HTMLElement>('[data-stat]').forEach((stat) => {
-      const number = stat.querySelector<HTMLElement>('[data-stat-number]')
-      if (!number) return
-      const value = Number(stat.dataset.value ?? '0')
-      countUp(number, value, stat, {
-        duration: 1.9,
-        format: (current) => String(Math.round(current)).padStart(2, '0'),
-      })
-    })
-
     return () => cleanups.forEach((cleanup) => cleanup())
   })
 
   return (
     <section id="about" aria-label="About" className="relative overflow-x-clip bg-ink py-24 md:py-32 lg:py-40">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/4 h-[65vmin] w-[65vmin] translate-x-1/3 rounded-full opacity-70"
-        style={{ background: 'var(--glow-about)' }}
-      />
-
       <div ref={scope} className="shell relative">
         <SectionHeading
-          index="01"
           label="About"
-          meta="Who's behind the pixels"
           title={about.title}
         />
 
@@ -112,15 +91,12 @@ export function About() {
                   Currently exploring
                 </p>
                 <ul className="mt-5 space-y-3">
-                  {about.interests.map((interest, index) => (
+                  {about.interests.map((interest) => (
                     <li
                       key={interest}
                       data-about-fade
                       className="group flex items-baseline gap-3 text-paper/85"
                     >
-                      <span className="font-mono text-[10px] tracking-[0.04em] text-ember">
-                        0{index + 1}
-                      </span>
                       <span className="font-sans text-[0.975rem] transition-transform duration-500 ease-expo group-hover:translate-x-1.5 md:text-[1.05rem]">
                         {interest}
                       </span>
@@ -155,22 +131,6 @@ export function About() {
                   </div>
                 </dl>
               </div>
-            </div>
-
-            <div className="mt-12 grid grid-cols-3 gap-4 border-t border-paper/10 pt-8 md:mt-16 md:gap-8">
-              {stats.map((stat) => (
-                <div key={stat.label} data-stat data-value={stat.value} className="group">
-                  <span
-                    data-stat-number
-                    className="stat-number block text-[clamp(3rem,6.2vw,5.5rem)] text-paper transition-colors duration-500 group-hover:text-ember"
-                  >
-                    {String(stat.value).padStart(2, '0')}
-                  </span>
-                  <p className="mt-3 max-w-[11rem] font-sans text-xs leading-snug text-mist">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
             </div>
           </div>
         </div>

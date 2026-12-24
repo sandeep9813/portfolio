@@ -52,11 +52,6 @@ export function Contact() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-[34vmin] left-1/2 h-[92vmin] w-[130vmin] -translate-x-1/2 rounded-[50%]"
-        style={{ background: 'var(--glow-contact)' }}
-      />
-      <div
-        aria-hidden="true"
         className="dot-grid pointer-events-none absolute inset-0 opacity-[0.14] [mask-image:radial-gradient(ellipse_at_bottom,#000,transparent_72%)]"
       />
 
@@ -66,10 +61,7 @@ export function Contact() {
           className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-paper/12 pt-4"
         >
           <Mark className="h-3.5 w-3.5 animate-spin-slow text-ember" strokeWidth={2.2} />
-          <span className="font-mono text-[10px] tracking-[0.06em] text-ember">06</span>
-          <span aria-hidden="true" className="h-px w-5 bg-paper/20" />
           <span className="font-serif text-[1.3rem] italic leading-none text-paper/90">Contact</span>
-          <span className="ml-auto hidden font-sans text-xs text-ash sm:inline">{site.location}</span>
         </div>
 
         <h2
@@ -167,8 +159,7 @@ export function Contact() {
                       />
                       {social.label}
                     </span>
-                    <span className="flex items-center gap-3 font-mono text-[10px] tracking-[0.04em] text-ash transition-colors duration-300 group-hover:text-paper/80">
-                      {social.handle}
+                    <span className="flex items-center gap-3 text-ash transition-colors duration-300 group-hover:text-paper/80">
                       <ArrowSwap className="h-3.5 w-3.5" />
                     </span>
                   </a>

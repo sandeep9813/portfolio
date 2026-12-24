@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #050b16;
-  --color-coal: #08101d;
-  --color-graphite: #0d1829;
-  --color-smoke: #14233a;
-  --color-paper: #e8f1ff;
-  --color-mist: #9db3cf;
-  --color-ash: #647b99;
-  --color-ember: #4d9bff;
-  --color-ember-soft: #8cc0ff;
+  --color-ink: #14213d;
+  --color-coal: #192a4a;
+  --color-graphite: #203458;
+  --color-smoke: #2a4068;
+  --color-paper: #efeae0;
+  --color-mist: #c9c4b8;
+  --color-ash: #a39f96;
+  --color-ember: #e0a84e;
+  --color-ember-soft: #ebc078;
 
   --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -26,151 +26,65 @@
 }
 
 :root {
-  --hero-backdrop:
-    radial-gradient(ellipse 80% 60% at 78% 12%, rgba(77, 155, 255, 0.16), transparent 62%),
-    radial-gradient(ellipse 60% 55% at 10% 90%, rgba(232, 241, 255, 0.06), transparent 65%),
-    linear-gradient(180deg, #060c18 0%, #050b16 55%, #07101e 100%);
-  --hero-orb: radial-gradient(circle at 48% 48%, rgba(105, 170, 255, 0.26), rgba(77, 155, 255, 0.08) 40%, transparent 68%);
-  --hero-glow: radial-gradient(circle at 50% 50%, rgba(77, 155, 255, 0.17), rgba(77, 155, 255, 0.04) 38%, transparent 66%);
-  --hero-badge:
-    radial-gradient(circle at 34% 28%, rgba(232, 241, 255, 0.12), transparent 54%),
-    radial-gradient(circle at 70% 80%, rgba(77, 155, 255, 0.14), transparent 55%);
-  --particle-paper-rgb: 232 241 255;
-  --particle-ember-rgb: 105 170 255;
-  --scrollbar-thumb: #172a44;
-  --scrollbar-thumb-hover: #254068;
-  --preloader-backdrop:
-    radial-gradient(circle at 50% 50%, rgba(77, 155, 255, 0.16), transparent 60%),
-    linear-gradient(#050b16, #050b16);
-  --glow-about: radial-gradient(circle, rgba(77, 155, 255, 0.11), transparent 65%);
-  --glow-skills: radial-gradient(circle, rgba(77, 155, 255, 0.1), transparent 66%);
-  --glow-projects-a: radial-gradient(circle, rgba(77, 155, 255, 0.11), transparent 65%);
-  --glow-projects-b: radial-gradient(circle, rgba(232, 241, 255, 0.05), transparent 65%);
-  --glow-experience: radial-gradient(circle, rgba(77, 155, 255, 0.1), transparent 65%);
-  --glow-philosophy: radial-gradient(circle, rgba(77, 155, 255, 0.1), transparent 66%);
-  --glow-contact:
-    radial-gradient(ellipse at 50% 50%, rgba(77, 155, 255, 0.18), rgba(77, 155, 255, 0.05) 42%, transparent 68%);
-  --about-backdrop: none;
-  --skills-backdrop: none;
-  --projects-backdrop: none;
-  --experience-backdrop: none;
-  --philosophy-backdrop: none;
-  --contact-backdrop: none;
-  --footer-backdrop: none;
+  --rule-color: rgb(239 234 224 / 0.06);
+  --grid-line: rgb(239 234 224 / 0.045);
+  --particle-paper-rgb: 239 234 224;
+  --particle-ember-rgb: 224 168 78;
+  --scrollbar-thumb: #2b3f63;
+  --scrollbar-thumb-hover: #3c527a;
 }
 
 :root[data-theme="light"] {
-  --color-ink: #e9f2fd;
-  --color-coal: #dce9f9;
-  --color-graphite: #cfe0f4;
-  --color-smoke: #c0d5ee;
-  --color-paper: #0a1a2f;
-  --color-mist: #2c486a;
-  --color-ash: #496380;
-  --color-ember: #1a5fd0;
-  --color-ember-soft: #3f7fe0;
-  --hero-backdrop:
-    radial-gradient(ellipse 62% 62% at 86% 8%, rgba(120, 175, 255, 0.46) 0%, rgba(175, 210, 255, 0.26) 42%, transparent 72%),
-    radial-gradient(ellipse 46% 52% at 102% 56%, rgba(115, 170, 250, 0.3) 0%, transparent 70%),
-    radial-gradient(ellipse 48% 56% at 0% 94%, rgba(95, 155, 230, 0.24) 0%, transparent 72%),
-    radial-gradient(ellipse 70% 68% at 38% 14%, rgba(250, 252, 255, 0.86) 0%, transparent 72%),
-    linear-gradient(152deg, #f3f8fe 0%, #e7f0fb 48%, #d9e6f8 100%);
-  --hero-orb:
-    radial-gradient(circle at 46% 46%, rgba(170, 210, 255, 0.62) 0%, rgba(100, 160, 250, 0.34) 32%, rgba(45, 105, 200, 0.1) 58%, transparent 74%);
-  --hero-glow:
-    radial-gradient(circle at 50% 50%, rgba(55, 120, 225, 0.2) 0%, rgba(130, 180, 250, 0.12) 40%, transparent 70%);
-  --hero-badge:
-    radial-gradient(circle at 34% 28%, rgba(252, 253, 255, 0.94), transparent 55%),
-    radial-gradient(circle at 72% 80%, rgba(85, 150, 250, 0.34), transparent 68%);
-  --particle-paper-rgb: 10 26 47;
-  --particle-ember-rgb: 26 95 208;
-  --scrollbar-thumb: #b3c8e1;
-  --scrollbar-thumb-hover: #95b1d1;
-  --preloader-backdrop:
-    radial-gradient(circle at 50% 48%, rgba(40, 110, 220, 0.24) 0%, rgba(125, 175, 250, 0.13) 40%, transparent 68%),
-    radial-gradient(ellipse 48% 44% at 84% 12%, rgba(165, 205, 255, 0.46) 0%, transparent 70%),
-    radial-gradient(ellipse 42% 48% at 10% 88%, rgba(105, 160, 235, 0.24) 0%, transparent 72%),
-    linear-gradient(155deg, #f5f9fe 0%, #e9f1fc 52%, #dce8f9 100%);
-  --glow-about:
-    radial-gradient(circle, rgba(70, 135, 235, 0.28), rgba(150, 195, 255, 0.12) 40%, transparent 68%);
-  --glow-skills: radial-gradient(circle, rgba(110, 170, 250, 0.3), transparent 68%);
-  --glow-projects-a: radial-gradient(circle, rgba(70, 135, 235, 0.28), transparent 68%);
-  --glow-projects-b: radial-gradient(circle, rgba(100, 155, 235, 0.28), transparent 68%);
-  --glow-experience: radial-gradient(circle, rgba(105, 165, 250, 0.3), transparent 68%);
-  --glow-philosophy: radial-gradient(circle, rgba(105, 165, 250, 0.28), transparent 68%);
-  --glow-contact:
-    radial-gradient(ellipse at 50% 50%, rgba(40, 105, 215, 0.28), rgba(105, 165, 250, 0.14) 44%, transparent 70%);
-  --about-backdrop:
-    radial-gradient(ellipse 44% 58% at 96% 4%, rgba(100, 165, 255, 0.26), transparent 70%),
-    radial-gradient(ellipse 40% 52% at 0% 68%, rgba(145, 195, 255, 0.26), transparent 72%),
-    radial-gradient(ellipse 46% 40% at 70% 104%, rgba(85, 145, 230, 0.16), transparent 72%);
-  --skills-backdrop:
-    linear-gradient(118deg, rgba(252, 253, 255, 0.4) 0%, transparent 38%),
-    radial-gradient(ellipse 42% 66% at 0% 28%, rgba(135, 185, 255, 0.28), transparent 70%),
-    radial-gradient(ellipse 44% 62% at 100% 78%, rgba(95, 155, 235, 0.22), transparent 72%),
-    radial-gradient(ellipse 56% 44% at 54% 112%, rgba(60, 125, 220, 0.16), transparent 70%);
-  --projects-backdrop:
-    radial-gradient(ellipse 42% 52% at 102% 6%, rgba(85, 150, 245, 0.24), transparent 70%),
-    radial-gradient(ellipse 38% 48% at -2% 82%, rgba(135, 185, 255, 0.24), transparent 72%),
-    repeating-linear-gradient(90deg, rgba(10, 26, 47, 0.05) 0 1px, transparent 1px 9rem);
-  --experience-backdrop:
-    radial-gradient(ellipse 40% 56% at -4% 92%, rgba(140, 190, 255, 0.26), transparent 72%),
-    radial-gradient(ellipse 48% 52% at 102% 14%, rgba(90, 150, 240, 0.22), transparent 72%),
-    radial-gradient(ellipse 34% 42% at 48% 48%, rgba(110, 170, 240, 0.1), transparent 72%);
-  --philosophy-backdrop:
-    radial-gradient(ellipse 46% 64% at 0% 36%, rgba(100, 160, 240, 0.22), transparent 70%),
-    radial-gradient(ellipse 44% 56% at 102% 82%, rgba(90, 150, 245, 0.24), transparent 70%),
-    linear-gradient(180deg, rgba(251, 253, 255, 0.22), transparent 38%);
-  --contact-backdrop:
-    radial-gradient(ellipse 70% 55% at 50% 112%, rgba(35, 100, 215, 0.32), transparent 70%),
-    radial-gradient(ellipse 38% 46% at 86% 88%, rgba(145, 195, 255, 0.46), transparent 72%),
-    linear-gradient(180deg, #eef4fd 0%, #e6effb 34%, #dce8f8 72%, #cfe0f4 100%);
-  --footer-backdrop:
-    radial-gradient(ellipse 62% 90% at 12% 112%, rgba(55, 120, 235, 0.22), transparent 70%),
-    radial-gradient(ellipse 42% 80% at 94% 0%, rgba(140, 190, 255, 0.16), transparent 72%);
+  --color-ink: #ffffff;
+  --color-coal: #f2ede4;
+  --color-graphite: #eae3d7;
+  --color-smoke: #dfd6c7;
+  --color-paper: #1b2a47;
+  --color-mist: #42516c;
+  --color-ash: #5d687c;
+  --color-ember: #b4532a;
+  --color-ember-soft: #c66b43;
+  --rule-color: rgb(27 42 71 / 0.14);
+  --grid-line: rgb(27 42 71 / 0.07);
+  --particle-paper-rgb: 27 42 71;
+  --particle-ember-rgb: 180 83 42;
+  --scrollbar-thumb: #cdc5b8;
+  --scrollbar-thumb-hover: #b5ac9d;
   color-scheme: light;
   color: var(--color-paper);
   background-color: var(--color-ink);
 }
 
 .theme-panel {
-  --color-ink: #050b16;
-  --color-coal: #08101d;
-  --color-graphite: #0d1829;
-  --color-smoke: #14233a;
-  --color-paper: #e8f1ff;
-  --color-mist: #9db3cf;
-  --color-ash: #647b99;
-  --color-ember: #4d9bff;
-  --color-ember-soft: #8cc0ff;
+  --color-ink: #14213d;
+  --color-coal: #192a4a;
+  --color-graphite: #203458;
+  --color-smoke: #2a4068;
+  --color-paper: #efeae0;
+  --color-mist: #c9c4b8;
+  --color-ash: #a39f96;
+  --color-ember: #e0a84e;
+  --color-ember-soft: #ebc078;
+  --particle-paper-rgb: 239 234 224;
+  --particle-ember-rgb: 224 168 78;
   color-scheme: dark;
   color: var(--color-paper);
 }
 
-#about { background-image: var(--about-backdrop); }
-#skills { background-image: var(--skills-backdrop); }
-#projects { background-image: var(--projects-backdrop); }
-#experience { background-image: var(--experience-backdrop); }
-#philosophy { background-image: var(--philosophy-backdrop); }
-#contact { background-image: var(--contact-backdrop); }
-.site-footer { background-image: var(--footer-backdrop); }
-
 .hero-rule {
-  background-color: color-mix(in srgb, var(--color-paper) 4.5%, transparent);
+  background-color: var(--rule-color);
 }
 
-:root[data-theme="light"] .hero-rule {
-  background-color: color-mix(in srgb, var(--color-paper) 14%, transparent);
-}
-
-:root[data-theme="light"] .hero-lines {
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0 calc(12.5vw - 1px),
-    rgba(10, 26, 47, 0.07) calc(12.5vw - 1px) 12.5vw
-  );
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 58%, transparent 94%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 58%, transparent 94%);
+@media (min-width: 1024px) {
+  .hero-lines {
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(12.5vw - 1px),
+      var(--grid-line) calc(12.5vw - 1px) 12.5vw
+    );
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 58%, transparent 94%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 58%, transparent 94%);
+  }
 }
 
 @layer base {
@@ -331,13 +245,6 @@
     mix-blend-mode: overlay;
     background-image: var(--noise);
     background-size: 160px 160px;
-  }
-
-  .glass {
-    background: color-mix(in srgb, var(--color-graphite) 55%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-paper) 10%, transparent);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
   }
 
   .text-outline {
@@ -520,11 +427,11 @@ html.cursor-enabled * {
 }
 
 .cursor-dot-el {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
   border-radius: 999px;
-  background: var(--color-ember);
+  background: color-mix(in srgb, var(--color-ember) 80%, transparent);
 }
 .cursor-dot-el[data-hidden="true"] {
   opacity: 0 !important;
@@ -533,11 +440,11 @@ html.cursor-enabled * {
 .cursor-ring-el {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  margin: -19px 0 0 -19px;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--color-paper) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-paper) 35%, transparent);
   color: var(--color-ink);
   transition:
     width 0.5s var(--ease-expo),
@@ -554,24 +461,24 @@ html.cursor-enabled * {
 }
 
 .cursor-ring-el[data-mode="hover"] {
-  width: 60px;
-  height: 60px;
-  margin: -30px 0 0 -30px;
-  border-color: color-mix(in srgb, var(--color-paper) 85%, transparent);
-  background: color-mix(in srgb, var(--color-paper) 7%, transparent);
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-color: color-mix(in srgb, var(--color-paper) 60%, transparent);
+  background: color-mix(in srgb, var(--color-paper) 4%, transparent);
 }
 
 .cursor-ring-el[data-mode="view"] {
-  width: 92px;
-  height: 92px;
-  margin: -46px 0 0 -46px;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
   border-color: transparent;
-  background: var(--color-paper);
+  background: color-mix(in srgb, var(--color-paper) 92%, transparent);
 }
 
 .cursor-label {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
@@ -607,36 +514,12 @@ html.cursor-enabled * {
   }
 }
 
-@keyframes drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(-5%, 6%, 0) scale(1.1);
-  }
-}
-
-@keyframes drift-alt {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(6%, -5%, 0) scale(1.08);
-  }
-}
-
 @keyframes spin-slow {
   to {
     transform: rotate(360deg);
   }
 }
 
-.animate-drift {
-  animation: drift 18s ease-in-out infinite alternate;
-}
-.animate-drift-alt {
-  animation: drift-alt 22s ease-in-out infinite alternate;
-}
 .animate-spin-slow {
   animation: spin-slow 26s linear infinite;
 }
@@ -647,7 +530,7 @@ html.cursor-enabled * {
 .hero-title {
   font-family: var(--font-serif);
   font-weight: 400;
-  line-height: 0.84;
+  line-height: 0.92;
   letter-spacing: -0.025em;
   text-transform: none;
 }
@@ -675,13 +558,18 @@ html.cursor-enabled * {
 
 /* ——— Hero typography ——— */
 .hero-name {
-  font-size: clamp(3.8rem, 18vw, 16rem);
+  font-size: clamp(3.05rem, 14.4vw, 12.8rem);
 }
 
 @media (min-width: 1024px) {
   .hero-name {
-    font-size: clamp(3.8rem, min(16vw, 20.5vh), 16rem);
+    font-size: clamp(3.05rem, min(12.8vw, 16.4vh), 12.8rem);
   }
+}
+
+.hero-name .split-char {
+  padding-inline: 0.02em;
+  margin-inline: -0.02em;
 }
 
 /* ——— Project visuals ——— */
@@ -722,10 +610,6 @@ html.cursor-enabled * {
 .pv:hover .art-rings {
   transform: rotate(-5deg) scale(1.035);
 }
-.pv:hover .art-glow {
-  opacity: 0.95;
-  transform: scale(1.1);
-}
 .pv:hover .art-card-a {
   transform: translate3d(10px, -16px, 0) rotate(-2deg);
 }
@@ -759,9 +643,9 @@ html.cursor-enabled * {
 }
 
 .cursor-dot-el[data-down="true"] {
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
 }
 
 /* ——— Reduced motion ——— */

@@ -4,8 +4,8 @@ export type Theme = 'dark' | 'light'
 
 const STORAGE_KEY = 'portfolio-theme'
 const themeColors: Record<Theme, string> = {
-  dark: '#050b16',
-  light: '#e9f2fd',
+  dark: '#14213d',
+  light: '#ffffff',
 }
 
 function readInitialTheme(): Theme {

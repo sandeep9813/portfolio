@@ -81,12 +81,7 @@ export function ProjectCard({ project, position }: ProjectCardProps) {
               data-project-fade
               className="flex items-center justify-between gap-3 border-b border-paper/10 pb-4 text-mist"
             >
-              <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.04em] text-paper/90">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-ember" />
-                {project.index}
-              </span>
               <span className="font-sans text-xs">{project.category}</span>
-              <span className="font-mono text-[10px] tracking-[0.04em] text-ash">{project.year}</span>
             </div>
 
             <div className="mt-6 overflow-hidden pb-1">
@@ -138,14 +133,6 @@ export function ProjectCard({ project, position }: ProjectCardProps) {
                 GitHub
               </a>
             </div>
-
-            <div
-              data-project-fade
-              className="mt-8 hidden items-center gap-3 font-mono text-[10px] tracking-[0.04em] text-ash lg:flex"
-            >
-              <span aria-hidden="true" className="h-px w-8 bg-paper/20" />
-              {project.status}
-            </div>
           </div>
         </div>
 
@@ -171,26 +158,11 @@ export function ProjectCard({ project, position }: ProjectCardProps) {
             <div data-project-visual className="absolute inset-0">
               <ProjectVisual
                 variant={project.visual}
-                index={project.index}
-                year={project.year}
-                status={project.status}
                 title={project.title}
                 image={project.image}
               />
             </div>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-[5] rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(232,241,255,0.07)]"
-            />
           </a>
-
-          <div
-            data-project-fade
-            className="mt-4 flex items-center justify-between gap-4 font-sans text-xs text-ash"
-          >
-            <span>{project.category}</span>
-            <span className="hidden font-serif text-sm italic sm:inline">Hover to explore</span>
-          </div>
         </div>
       </div>
     </article>

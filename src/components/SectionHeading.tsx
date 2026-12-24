@@ -1,4 +1,3 @@
-import { type ReactNode } from 'react'
 import { fadeUp } from '@/animations/scrollAnimations'
 import { createRevealSplit } from '@/animations/textAnimations'
 import { useGSAPAnimation } from '@/hooks/useGSAPAnimation'
@@ -10,11 +9,9 @@ type TitleSize = 'xl' | 'lg' | 'md'
 type TitleFont = 'serif' | 'sans'
 
 interface SectionHeadingProps {
-  index: string
   label: string
   title?: string
   lead?: string
-  meta?: ReactNode
   className?: string
   titleClassName?: string
   leadClassName?: string
@@ -35,11 +32,9 @@ const titleFonts: Record<TitleFont, string> = {
 }
 
 export function SectionHeading({
-  index,
   label,
   title,
   lead,
-  meta,
   className,
   titleClassName,
   leadClassName,
@@ -101,12 +96,7 @@ export function SectionHeading({
         className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-paper/12 pt-4"
       >
         <Mark className="h-3.5 w-3.5 shrink-0 animate-spin-slow text-ember" strokeWidth={2.2} />
-        <span className="font-mono text-[10px] tracking-[0.06em] text-ember">{index}</span>
-        <span aria-hidden="true" className="h-px w-5 bg-paper/20" />
         <span className="font-serif text-[1.3rem] italic leading-none text-paper/90">{label}</span>
-        {meta ? (
-          <span className="ml-auto hidden font-sans text-xs text-ash sm:inline">{meta}</span>
-        ) : null}
       </div>
 
       {title || lead ? (

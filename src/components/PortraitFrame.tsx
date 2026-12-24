@@ -1,5 +1,4 @@
 import { site } from '@/data/portfolio'
-import { Mark } from './Mark'
 
 /**
  * Portrait frame with an art-directed fallback: when `site.profileImage`
@@ -25,39 +24,28 @@ export function PortraitFrame() {
               className="absolute inset-0 h-full w-full object-cover grayscale transition-[filter,transform] duration-[1400ms] ease-expo group-hover:scale-[1.035] group-hover:grayscale-0"
             />
           ) : (
-            <div aria-hidden="true" className="absolute inset-0">
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    'radial-gradient(120% 90% at 76% 12%, #17335f 0%, #0d1d36 38%, #060d1a 74%)',
-                }}
-              />
+            <div aria-hidden="true" className="absolute inset-0 bg-ink">
               <svg
                 viewBox="0 0 600 750"
                 preserveAspectRatio="xMidYMid slice"
                 className="absolute inset-0 h-full w-full"
               >
                 <defs>
-                  <radialGradient id="pt-sun" cx="48%" cy="42%" r="58%">
-                    <stop offset="0%" stopColor="#f2f8ff" />
-                    <stop offset="30%" stopColor="#b8d9ff" />
-                    <stop offset="62%" stopColor="#4d9bff" />
-                    <stop offset="100%" stopColor="#0c2b5c" />
-                  </radialGradient>
-                  <radialGradient id="pt-shade" cx="34%" cy="28%" r="82%">
-                    <stop offset="32%" stopColor="#000" stopOpacity="0" />
-                    <stop offset="100%" stopColor="#000" stopOpacity="0.72" />
-                  </radialGradient>
+                  <pattern id="pt-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 H 0 V 40" fill="none" stroke="rgba(239,234,224,0.08)" strokeWidth="1" />
+                  </pattern>
                   <linearGradient id="pt-fade" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0.55" stopColor="#060d1a" stopOpacity="0" />
-                    <stop offset="1" stopColor="#050b16" stopOpacity="0.94" />
+                    <stop offset="0.55" stopColor="#14213d" stopOpacity="0" />
+                    <stop offset="1" stopColor="#14213d" stopOpacity="0.94" />
                   </linearGradient>
                 </defs>
 
+                <rect width="600" height="750" fill="#14213d" />
+                <rect width="600" height="750" fill="url(#pt-grid)" />
+
                 <g
                   fill="none"
-                  stroke="rgba(232,241,255,0.14)"
+                  stroke="rgba(239,234,224,0.14)"
                   strokeWidth="1"
                   className="transition-transform duration-[1600ms] ease-expo group-hover:rotate-3"
                   style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
@@ -69,49 +57,26 @@ export function PortraitFrame() {
                 </g>
 
                 <g className="transition-transform duration-[1600ms] ease-expo group-hover:-translate-y-2">
-                  <circle cx="420" cy="255" r="124" fill="url(#pt-sun)" />
-                  <circle cx="420" cy="255" r="124" fill="url(#pt-shade)" />
-                  <circle cx="420" cy="255" r="192" fill="none" stroke="rgba(77,155,255,0.24)" />
+                  <circle cx="420" cy="255" r="140" fill="#e0a84e" />
+                  <circle cx="452" cy="282" r="118" fill="#14213d" />
+                  <circle cx="420" cy="255" r="140" fill="none" stroke="rgba(239,234,224,0.38)" />
                 </g>
 
-                <circle cx="290" cy="150" r="4" fill="#e8f1ff" />
-                <circle cx="562" cy="332" r="3" fill="#4d9bff" />
-                <circle cx="482" cy="84" r="2" fill="rgba(232,241,255,0.6)" />
+                <circle cx="290" cy="150" r="4" fill="#efeae0" />
+                <circle cx="562" cy="332" r="3" fill="#e0a84e" />
+                <circle cx="482" cy="84" r="2" fill="rgba(239,234,224,0.6)" />
 
                 <rect x="0" y="0" width="600" height="750" fill="url(#pt-fade)" />
               </svg>
-
-              <span className="text-outline-faint absolute -bottom-[0.05em] -left-[0.03em] select-none font-serif text-[clamp(11rem,24vw,21rem)] italic leading-[0.7] tracking-[-0.05em]">
-                SS
-              </span>
-
-              <div className="absolute left-5 top-5 z-[3] flex items-center gap-2 rounded-full border border-paper/15 bg-ink/30 px-3 py-1.5 font-mono text-[10px] tracking-[0.04em] text-paper/75 backdrop-blur-md sm:left-6 sm:top-6">
-                <span className="h-1.5 w-1.5 rounded-full bg-ember" />
-                Portrait / 001
-              </div>
-              <div className="absolute right-5 top-5 z-[3] font-serif text-[1.15rem] italic leading-none text-paper/80 sm:right-6 sm:top-6">
-                {site.firstName} {site.lastName}
-              </div>
-              <div className="absolute inset-x-5 bottom-5 z-[3] flex items-center justify-between gap-4 sm:inset-x-6 sm:bottom-6">
-                <span className="font-sans text-xs font-medium text-paper/75">{site.roleShort}</span>
-                <Mark className="h-4 w-4 animate-spin-slow text-ember" strokeWidth={2} />
-              </div>
             </div>
           )}
         </div>
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[4] rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(232,241,255,0.07),inset_0_-90px_130px_-60px_rgba(0,0,0,0.85)]"
+          className="pointer-events-none absolute inset-0 z-[4] rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(239,234,224,0.08)]"
         />
       </div>
-
-      <figcaption
-        data-portrait-caption
-        className="mt-4 flex items-center justify-between gap-4 font-sans text-xs text-ash"
-      >
-        <span className="hidden font-mono text-[10px] tracking-[0.03em] xl:inline">Based in {site.location}</span>
-      </figcaption>
     </figure>
   )
 }

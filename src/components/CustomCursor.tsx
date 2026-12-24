@@ -30,8 +30,8 @@ export function CustomCursor() {
     const render = () => {
       dotX += (targetX - dotX) * 0.6
       dotY += (targetY - dotY) * 0.6
-      ringX += (targetX - ringX) * 0.16
-      ringY += (targetY - ringY) * 0.16
+      ringX += (targetX - ringX) * 0.24
+      ringY += (targetY - ringY) * 0.24
       dot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0)`
       ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`
       rafId = requestAnimationFrame(render)

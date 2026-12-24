@@ -10,13 +10,6 @@ import {
   type TimelineType,
 } from '@/data/portfolio'
 import { useGSAPAnimation } from '@/hooks/useGSAPAnimation'
-import { cn } from '@/lib/cn'
-
-const typeLabels: Record<TimelineType, string> = {
-  work: 'Work',
-  milestone: 'Milestone',
-  education: 'Education',
-}
 
 function TimelineMarker({ type }: { type: TimelineType }) {
   return (
@@ -40,20 +33,13 @@ function TimelineMarker({ type }: { type: TimelineType }) {
 }
 
 function TimelineItem({ entry }: { entry: TimelineEntry }) {
-  const isMilestone = entry.type === 'milestone'
   return (
     <li data-timeline-item className="relative pb-12 pl-10 last:pb-0 md:pb-14 md:pl-14">
       <TimelineMarker type={entry.type} />
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] tracking-[0.04em]">
-        <span className={cn(isMilestone ? 'text-ember' : entry.type === 'work' ? 'text-paper' : 'text-mist')}>
-          {entry.period}
-        </span>
-        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-paper/25" />
-        <span className="text-ash">{typeLabels[entry.type]}</span>
-      </div>
+      <p className="font-sans text-sm text-mist/75">{entry.period}</p>
 
-      <h3 className="mt-3 font-serif text-[clamp(1.9rem,3.2vw,2.75rem)] font-normal leading-[1.05] tracking-[-0.015em] text-paper">
+      <h3 className="mt-2 font-serif text-[clamp(1.9rem,3.2vw,2.75rem)] font-normal leading-[1.05] tracking-[-0.015em] text-paper">
         {entry.role}
       </h3>
       <p className="mt-2 font-serif text-[1.22rem] italic leading-snug text-mist">
@@ -107,20 +93,12 @@ export function Experience() {
       aria-label="Experience"
       className="relative overflow-x-clip bg-ink py-24 md:py-32 lg:py-40"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-[15vmin] bottom-0 h-[60vmin] w-[60vmin] rounded-full opacity-70"
-        style={{ background: 'var(--glow-experience)' }}
-      />
-
       <div ref={scope} className="shell relative grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <SectionHeading
               layout="stack"
-              index="04"
               label="Experience"
-              meta="The path so far"
               title="The path so *far*."
               lead="A timeline of the places, projects and turning points that shaped how I build — from first principles to production."
               titleSize="md"
@@ -161,10 +139,9 @@ export function Experience() {
                 >
                   <span className="status-dot" />
                 </span>
-                <div className="glass flex flex-col gap-5 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between md:p-7">
+                <div className="flex flex-col gap-5 border-l-2 border-ember bg-coal p-6 sm:flex-row sm:items-center sm:justify-between md:p-7">
                   <div>
-                    <p className="font-serif text-[1.2rem] italic leading-none text-ember">Next</p>
-                    <p className="mt-3 max-w-sm font-serif text-[clamp(1.75rem,2.8vw,2.4rem)] font-normal leading-[1.04] tracking-[-0.02em] text-paper">
+                    <p className="font-serif text-[clamp(1.75rem,2.8vw,2.4rem)] font-normal leading-[1.04] tracking-[-0.02em] text-paper">
                       <RichText text="The next chapter is *unwritten*." />
                     </p>
                   </div>

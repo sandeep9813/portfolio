@@ -40,23 +40,12 @@ export interface Certification {
   href?: string
 }
 
-export interface Principle {
-  index: string
-  title: string
-  body: string
-}
-
-export interface Stat {
-  value: number
-  label: string
-}
-
 export const site = {
   name: 'Sandip Shrestha',
   firstName: 'Sandip',
   lastName: 'Shrestha',
   initials: 'SS',
-  role: 'Full-Stack Developer & Creative Engineer',
+  role: 'Full-Stack Developer',
   roleShort: 'Full-Stack Developer',
   location: 'Kathmandu, Nepal',
   phone: '+977 9765424574',
@@ -67,7 +56,7 @@ export const site = {
   heroIntro:
     'I design and engineer digital experiences where sharp systems meet art direction — fast, accessible products with motion that means something.',
   footerTagline:
-    'Full-stack developer & creative engineer shaping digital products with care, code and motion.',
+    'Full-stack developer shaping digital products with care, code and motion.',
 }
 
 export const navItems: NavItem[] = [
@@ -86,18 +75,14 @@ export const socials: SocialLink[] = [
 export const about = {
   title: 'Engineered with care. Shaped with *taste*.',
   paragraphs: [
-    "I'm a full-stack developer who cares about the whole picture: the architecture underneath, the interaction in between, and the tiny details people feel before they can name them.",
-    'My work sits where engineering discipline meets art direction. I like systems that are clean and maintainable, interfaces that are quick under the thumb, and motion that explains instead of decorates.',
-    "Away from the keyboard, I'm usually taking things apart to see how they're made — typefaces, title sequences, shaders, or a perfectly timed transition.",
+    "I'm a full-stack developer in Kathmandu. I like building the back end, then fussing over how a button feels.",
   ],
-  interests: ['Creative development', 'Interaction & motion systems', 'Design engineering', 'Generative visuals'],
+  interests: [
+    'Going deeper on backend concepts — queues, caching, auth and database design',
+    'Building front ends in Next.js — server components, routing and caching',
+    'Training AI/ML models — from computer vision to practical LLM features',
+  ],
 }
-
-export const stats: Stat[] = [
-  { value: skillCategories.length, label: 'Core skill domains' },
-  { value: projects.length, label: 'Featured projects' },
-  { value: uniqueTechnologies.length, label: 'Technologies in the stack' },
-]
 
 /**
  * Timeline of work, education and milestones — most recent first.
@@ -134,28 +119,6 @@ export const experience: TimelineEntry[] = [
 ]
 
 export const certifications: Certification[] = []
-
-export const philosophy = {
-  statement: 'Good work is *felt* before it is *understood*.',
-  body: 'Tools change. Taste compounds. I optimize for the kind of work that still feels right when the trend cycle has moved on — considered, clear, and finished to the last ten percent.',
-  principles: [
-    {
-      index: '01',
-      title: 'Clarity over *decoration*',
-      body: 'Every element earns its place. If it does not help someone understand, feel or act, it goes.',
-    },
-    {
-      index: '02',
-      title: 'Motion with *meaning*',
-      body: 'Animation is not ornament. It is how an interface explains itself — where to look, what changed, what comes next.',
-    },
-    {
-      index: '03',
-      title: 'The last ten *percent*',
-      body: 'The difference between fine and unforgettable lives in the details nobody asked for.',
-    },
-  ] as Principle[],
-}
 
 export const contact = {
   heading: 'Have a project in *mind?*',

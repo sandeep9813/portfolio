@@ -29,8 +29,6 @@ export function Skills() {
     if (rows.length) {
       fadeUp(rows, rows[0], { y: 34, stagger: 0.085, duration: 0.95, start: 'top 86%' })
     }
-    const header = root.querySelector<HTMLElement>('[data-skills-bar]')
-    if (header) fadeUp(header, header, { y: 18, duration: 0.8, start: 'top 92%' })
   })
 
   return (
@@ -39,17 +37,9 @@ export function Skills() {
       aria-label="Skills and technologies"
       className="relative overflow-hidden border-y border-paper/10 bg-coal py-24 md:py-32 lg:py-36"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-1/3 h-[60vmin] w-[60vmin] -translate-x-1/2 rounded-full opacity-80"
-        style={{ background: 'var(--glow-skills)' }}
-      />
-
       <div ref={scope} className="shell relative">
         <SectionHeading
-          index="02"
           label="Capabilities"
-          meta="Stack & tools"
           title="The toolkit behind the *craft*."
           lead="A practical stack I use to take products from first sketch to production — chosen for speed, clarity, and room to move."
           layout="stack"
@@ -58,18 +48,7 @@ export function Skills() {
         />
 
         <div className="mt-12 md:mt-16">
-          <div
-            data-skills-bar
-            className="flex items-center justify-between gap-4 border-b border-paper/10 pb-4 font-sans text-xs text-ash"
-          >
-            <span>Disciplines</span>
-            <span className="hidden sm:inline">Select a row to expand</span>
-            <span className="font-mono text-[10px] tracking-[0.04em]">
-              {String(skillCategories.length).padStart(2, '0')} areas
-            </span>
-          </div>
-
-          <ul>
+          <ul className="border-t border-paper/10">
             {skillCategories.map((category) => {
               const isOpen = openId === category.id
               const Icon = categoryIcons[category.id] ?? Monitor
@@ -95,18 +74,12 @@ export function Skills() {
                     </span>
 
                     <span className="min-w-0">
-                      <span className="block font-mono text-[10px] tracking-[0.04em] text-ember md:hidden">
-                        / {category.index}
-                      </span>
-                      <span className="mt-1.5 block font-serif text-[clamp(1.8rem,4.4vw,3.65rem)] leading-[1.05] tracking-[-0.015em] text-paper/85 transition-colors duration-500 ease-expo group-hover:text-paper md:mt-0">
+                      <span className="block font-serif text-[clamp(1.8rem,4.4vw,3.65rem)] leading-[1.05] tracking-[-0.015em] text-paper/85 transition-colors duration-500 ease-expo group-hover:text-paper">
                         {category.title}
                       </span>
                     </span>
 
                     <span className="flex items-center gap-4 sm:gap-6">
-                      <span className="hidden font-sans text-xs text-ash lg:block">
-                        {category.index} / {String(category.skills.length).padStart(2, '0')} tools
-                      </span>
                       <span
                         aria-hidden="true"
                         className={cn(
@@ -139,7 +112,7 @@ export function Skills() {
                           <p className="max-w-md font-sans text-[0.95rem] leading-relaxed text-mist md:text-base">
                             {category.description}
                           </p>
-                          <ul className="flex flex-wrap content-start gap-2.5">
+                          <ul className="flex flex-wrap content-start gap-x-5 gap-y-2.5 font-sans text-[0.95rem] text-paper/75 md:text-base">
                             {category.skills.map((skill, index) => (
                               <motion.li
                                 key={skill}
@@ -147,10 +120,7 @@ export function Skills() {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.45, delay: 0.08 + index * 0.035, ease: EASE_OUT }}
                               >
-                                <span className="group/chip inline-flex items-center gap-2 rounded-full border border-paper/12 bg-paper/[0.03] px-3.5 py-2 font-sans text-xs font-medium text-paper/80 transition-all duration-300 ease-expo hover:-translate-y-0.5 hover:border-ember hover:bg-ember hover:text-ink">
-                                  <span className="h-1 w-1 rounded-full bg-ember transition-colors duration-300 group-hover/chip:bg-ink" />
-                                  {skill}
-                                </span>
+                                {skill}
                               </motion.li>
                             ))}
                           </ul>
@@ -173,7 +143,6 @@ export function Skills() {
           >
             See it in practice
           </MagneticButton>
-          <span className="font-serif text-[1.05rem] italic text-ash">Selected work below</span>
         </div>
       </div>
 

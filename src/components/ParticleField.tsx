@@ -36,7 +36,7 @@ export function ParticleField({ className }: { className?: string }) {
     let inView = true
 
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 }
-    const colors = { paper: '232, 241, 255', ember: '105, 170, 255' }
+    const colors = { paper: '239, 234, 224', ember: '224, 168, 78' }
 
     const readThemeColors = () => {
       const styles = getComputedStyle(document.documentElement)

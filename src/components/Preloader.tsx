@@ -1,7 +1,6 @@
 import { useGSAP } from '@gsap/react'
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from '@/animations/gsapConfig'
-import { currentYear, site } from '@/data/portfolio'
 import { useReducedMotion } from '@/hooks/useMediaQuery'
 
 interface PreloaderProps {
@@ -55,20 +54,12 @@ export function Preloader({ onReveal }: PreloaderProps) {
     () => {
       if (reduced) return
       const tl = gsap.timeline()
-      tl.fromTo('[data-pre-meta]', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: 'power2.out' })
-        .fromTo(
-          '[data-pre-logo]',
-          { yPercent: 45, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 1, ease: 'expo.out' },
-          0.16,
-        )
-        .fromTo('[data-pre-tagline]', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, 0.35)
-        .fromTo(
-          ['[data-pre-progress]', '[data-pre-counter]'],
-          { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.85, stagger: 0.08, ease: 'expo.out' },
-          0.42,
-        )
+      tl.fromTo(
+        ['[data-pre-progress]', '[data-pre-counter]'],
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.85, stagger: 0.08, ease: 'expo.out' },
+        0.2,
+      )
     },
     { dependencies: [reduced] },
   )
@@ -120,7 +111,6 @@ export function Preloader({ onReveal }: PreloaderProps) {
     <div
       ref={rootRef}
       className="fixed inset-0 z-[100] overflow-hidden bg-ink text-paper will-change-transform"
-      style={{ background: 'var(--preloader-backdrop)' }}
       role="status"
       aria-label="Loading portfolio"
     >
@@ -129,31 +119,9 @@ export function Preloader({ onReveal }: PreloaderProps) {
         className="dot-grid pointer-events-none absolute inset-0 opacity-[0.16] [mask-image:radial-gradient(ellipse_at_center,#000,transparent_72%)]"
       />
 
-      <div ref={innerRef} aria-hidden="true" className="relative z-10 flex h-full flex-col justify-between px-5 py-5 sm:px-8 sm:py-7 md:px-12 md:py-9">
-        <div data-pre-meta className="flex items-center justify-between gap-4 font-sans text-[0.8125rem] text-mist">
-          <span className="font-medium text-paper/80">{site.name}</span>
-          <span className="hidden text-ash sm:inline">Portfolio — Vol. 01</span>
-          <span className="font-mono text-[10px] tracking-[0.04em]">{currentYear}</span>
-        </div>
-
-        <div className="flex flex-1 items-center justify-center">
-          <div className="flex flex-col items-center">
-            <span data-pre-logo className="font-serif text-[clamp(5rem,12.5vw,9.75rem)] leading-none tracking-[-0.035em]">
-              {site.initials}
-              <span className="text-ember">.</span>
-            </span>
-            <p data-pre-tagline className="mt-5 font-serif text-lg italic leading-none text-mist sm:text-xl">
-              Loading the experience
-            </p>
-          </div>
-        </div>
-
+      <div ref={innerRef} aria-hidden="true" className="relative z-10 flex h-full flex-col justify-end px-5 py-5 sm:px-8 sm:py-7 md:px-12 md:py-9">
         <div className="flex items-end justify-between gap-5 sm:gap-10">
           <div data-pre-progress className="min-w-0 flex-1 pb-1 sm:pb-2">
-            <div className="mb-3 flex items-center justify-between gap-4 font-sans text-xs text-mist">
-              <span>Assembling the frame</span>
-              <span className="hidden font-mono text-[10px] tracking-[0.04em] text-ash sm:inline">SS / 001</span>
-            </div>
             <div className="h-px w-full overflow-hidden bg-paper/15">
               <div ref={barRef} className="h-full w-full origin-left bg-ember" style={{ transform: 'scaleX(0)' }} />
             </div>

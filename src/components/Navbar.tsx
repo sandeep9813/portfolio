@@ -204,11 +204,11 @@ export function Navbar({ ready, contentReady }: NavbarProps) {
       <header
         ref={navRef}
         className={cn(
-          'fixed inset-x-0 top-0 z-[65] border-b transition-[background-color,border-color,backdrop-filter] duration-500 ease-expo',
+          'fixed inset-x-0 top-0 z-[65] border-b transition-[background-color,border-color] duration-500 ease-expo',
           open
             ? 'border-paper/10 bg-ink'
             : scrolled
-              ? 'border-paper/10 bg-ink/80 backdrop-blur-xl'
+              ? 'border-paper/10 bg-ink'
               : 'border-transparent bg-transparent',
         )}
       >
@@ -314,17 +314,13 @@ export function Navbar({ ready, contentReady }: NavbarProps) {
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-24 top-24 h-[440px] w-[440px] rounded-full bg-ember/10 blur-[110px]"
-            />
-            <div
-              aria-hidden="true"
               className="dot-grid pointer-events-none absolute inset-0 opacity-[0.12] [mask-image:radial-gradient(ellipse_at_top_right,#000,transparent_70%)]"
             />
 
             <div className="shell relative flex min-h-full flex-col justify-between pb-8 pt-[96px]">
               <nav aria-label="Mobile">
                 <ul>
-                  {navItems.map((item, index) => (
+                  {navItems.map((item) => (
                     <motion.li key={item.href} variants={menuItemVariants} className="border-b border-paper/10">
                       <a
                         href={item.href}
@@ -334,7 +330,6 @@ export function Navbar({ ready, contentReady }: NavbarProps) {
                         }}
                         className="group flex items-center gap-4 py-4 sm:gap-6"
                       >
-                        <span className="w-6 font-mono text-[10px] tracking-[0.04em] text-ember">0{index + 1}</span>
                         <span className="font-serif text-[clamp(2.7rem,12vw,4.8rem)] leading-[1.05] tracking-[-0.025em] text-paper transition-colors duration-300 group-hover:text-ember">
                           {item.label}
                         </span>
@@ -350,7 +345,6 @@ export function Navbar({ ready, contentReady }: NavbarProps) {
 
               <motion.div variants={menuItemVariants} className="mt-12 space-y-7">
                 <div className="space-y-2">
-                  <p className="font-serif text-[1.1rem] italic text-ash">Say hello</p>
                   <a href={`mailto:${site.email}`} className="link-line break-all font-serif text-2xl italic text-paper sm:text-3xl">
                     {site.email}
                   </a>
