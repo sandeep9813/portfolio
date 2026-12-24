@@ -1,6 +1,3 @@
-import { projects } from './projects'
-import { skillCategories, uniqueTechnologies } from './skills'
-
 /**
  * ——— EDIT ME ———
  * Every piece of personal content on the site comes from this file (plus
